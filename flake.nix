@@ -61,6 +61,28 @@
         ];
       };
 
+      nixosConfigurations.pilab = nixpkgs.lib.nixosSystem {
+        system = "aarch64-linux";
+        modules = [
+          ./hosts/pilab
+
+          {
+            nixpkgs.hostPlatform = "aarch64-linux";
+            nixpkgs.overlays = overlays;
+          }
+
+          (
+            { modulesPath, ... }:
+            {
+              imports = [
+                "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
+              ];
+              sdImage.compressImage = false;
+            }
+          )
+        ];
+      };
+
       nixosConfigurations.x220 = nixpkgs_stable.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
