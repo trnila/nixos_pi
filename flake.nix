@@ -1,12 +1,19 @@
 {
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/master";
+  inputs.nixpkgs_stable.url = "github:NixOS/nixpkgs/nixos-26.11";
   inputs.nextbike.url = "github:trnila/nextbike_rides_viewer";
   inputs.assistant.url = "github:trnila/assistant";
+  inputs.home-manager = {
+    url = "github:nix-community/home-manager/release-26.11";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
 
   outputs =
     {
       self,
       nixpkgs,
+      nixpkgs_stable,
+      home-manager,
       nextbike,
       assistant,
     }:
@@ -51,6 +58,17 @@
               sdImage.compressImage = false;
             }
           )
+        ];
+      };
+
+      nixosConfigurations.x220 = nixpkgs_stable.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          home-manager.nixosModules.default
+          {
+            nixpkgs.overlays = overlays;
+          }
+          ./hosts/x220
         ];
       };
 
