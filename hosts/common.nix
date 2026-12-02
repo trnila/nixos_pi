@@ -36,7 +36,7 @@
     htop
     ncdu
     ripgrep
-    minicom
+    tio
     dtc
     tmux
     git
