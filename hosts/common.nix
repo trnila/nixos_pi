@@ -27,6 +27,7 @@
 
   networking.networkmanager.enable = false;
   networking.useNetworkd = true;
+  networking.firewall.enable = true;
 
   time.timeZone = "Europe/Prague";
 
