@@ -55,4 +55,24 @@
   };
 
   services.prometheus.exporters.node.enable = true;
+
+  environment.systemPackages = with pkgs; [
+    updater
+  ];
+  systemd.services.nixos-pi-updater = {
+    description = "Run the NixOS Pi updater script";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.updater}/bin/nixos-pi-updater";
+    };
+  };
+
+  systemd.timers.nixos-pi-updater = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "*-*-* 03:00:00";
+      Persistent = true;
+      RandomizedDelaySec = "15min";
+    };
+  };
 }
