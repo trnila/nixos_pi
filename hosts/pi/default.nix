@@ -21,6 +21,14 @@
 
   system.stateVersion = "26.05";
 
+  sops = {
+    defaultSopsFile = ./secrets.yaml;
+    age = {
+      keyFile = "/var/lib/sops-nix/key.txt";
+      generateKey = true;
+    };
+  };
+
   hardware.enableRedistributableFirmware = lib.mkForce false;
   hardware.deviceTree.enable = true;
   hardware.deviceTree.overlays = [
@@ -56,4 +64,5 @@
 
   services.prometheus.exporters.node.enable = true;
   services.prometheus.exporters.librespeed.enable = true;
+  services.nixos-updater.enable = true;
 }
