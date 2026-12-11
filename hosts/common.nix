@@ -6,6 +6,7 @@
   imports = [
     ../modules/node_exporter.nix
     ../modules/librespeed_exporter.nix
+    ../modules/nixos-updater.nix
   ];
 
   nix.gc = {
