@@ -2,11 +2,11 @@
   "nodes": {
     "assistant": {
       "locked": {
-        "lastModified": 1797817132,
-        "narHash": "sha256-iWNpxEIGmK+ajDUf7/W2kserqwbgcH0oJyX4zPj1eno=",
+        "lastModified": 1797837949,
+        "narHash": "sha256-87h6uNmn6lZ3TR0LBHJhhz+GWqSWpjLpUMA6qgNYjLM=",
         "owner": "trnila",
         "repo": "assistant",
-        "rev": "f3334038d2179fa576c72e4c21f0d7fba1b361b8",
+        "rev": "0b1bfa3a2f8d3e2d28349930fee6b097037d08f6",
         "type": "github"
       },
       "original": {
