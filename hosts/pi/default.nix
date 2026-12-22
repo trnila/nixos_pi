@@ -55,4 +55,5 @@
   };
 
   services.prometheus.exporters.node.enable = true;
+  services.prometheus.exporters.librespeed.enable = true;
 }
