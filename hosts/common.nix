@@ -3,6 +3,10 @@
 :
 
 {
+  imports = [
+    ../modules/node_exporter.nix
+  ];
+
   nix.gc = {
     automatic = true;
     dates = "weekly";
