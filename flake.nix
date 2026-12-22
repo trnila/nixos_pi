@@ -5,7 +5,7 @@
   inputs.assistant.url = "github:trnila/assistant";
   inputs.home-manager = {
     url = "github:nix-community/home-manager/release-26.11";
-    inputs.nixpkgs.follows = "nixpkgs";
+    inputs.nixpkgs.follows = "nixpkgs_stable";
   };
 
   outputs =
