@@ -16,7 +16,7 @@ in
         static_configs = [
           {
             targets = [
-              "localhost:${toString config.services.prometheus.exporters.node.port}"
+              "pi:${toString config.services.prometheus.exporters.node.port}"
               "pi2:${toString config.services.prometheus.exporters.node.port}"
             ];
           }
