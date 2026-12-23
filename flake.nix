@@ -7,6 +7,10 @@
     url = "github:nix-community/home-manager/release-26.11";
     inputs.nixpkgs.follows = "nixpkgs_stable";
   };
+  inputs.pre-commit-hooks = {
+    url = "github:cachix/pre-commit-hooks.nix";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
 
   outputs =
     {
@@ -16,6 +20,7 @@
       home-manager,
       nextbike,
       assistant,
+      pre-commit-hooks,
     }:
     let
       supportedSystems = [
@@ -94,13 +99,37 @@
         ];
       };
 
+      formatter = forAllSystems (system: self.checks.${system}.pre-commit.formatter);
+
+      checks = forAllSystems (
+        system:
+        let
+          pkgs = import nixpkgs { inherit system; };
+          pre-commit-check = pre-commit-hooks.lib.${system}.run {
+            src = ./.;
+            hooks = {
+              end-of-file-fixer.enable = true;
+              trim-trailing-whitespace.enable = true;
+              nixfmt.enable = true;
+              #flake-checker.enable = true;
+            };
+          };
+        in
+        {
+          pre-commit = pre-commit-check;
+        }
+      );
+
       devShells = forAllSystems (
         system:
         let
           pkgs = pkgsFor system;
+          inherit (self.checks.${system}.pre-commit) shellHook enabledPackages;
         in
         {
           default = pkgs.mkShell {
+            inherit shellHook;
+            buildInputs = enabledPackages;
             packages = [
               pkgs.nh
               pkgs.prek
