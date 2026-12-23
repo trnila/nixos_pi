@@ -39,7 +39,7 @@
     matchConfig.Name = "end0";
     address = [
       "192.168.1.3/24"
-      "2001:470:5816::1:1/64"
+      "2a02:8308:c018:1600::2/64"
     ];
     networkConfig = {
       DHCP = "yes";
