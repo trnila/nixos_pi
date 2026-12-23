@@ -21,6 +21,15 @@ in
             ];
           }
         ];
+
+        relabel_configs = [
+          {
+            source_labels = [ "__address__" ];
+            regex = "([^:]+):.*";
+            target_label = "nodename";
+            replacement = "$1";
+          }
+        ];
       }
     ];
   };
