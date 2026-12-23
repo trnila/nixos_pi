@@ -15,6 +15,10 @@
     url = "github:Mic92/sops-nix";
     inputs.nixpkgs.follows = "nixpkgs";
   };
+  inputs.topiary = {
+    url = "github:topiary/topiary";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
 
   outputs =
     {
@@ -26,6 +30,7 @@
       assistant,
       pre-commit-hooks,
       sops-nix,
+      topiary,
     }:
     let
       supportedSystems = [
@@ -110,15 +115,33 @@
       formatter = forAllSystems (system: self.checks.${system}.pre-commit.formatter);
 
       checks = forAllSystems (system: {
-        pre-commit = pre-commit-hooks.lib.${system}.run {
-          src = ./.;
-          hooks = {
-            end-of-file-fixer.enable = true;
-            trim-trailing-whitespace.enable = true;
-            nixfmt.enable = true;
-            #flake-checker.enable = true;
+        pre-commit =
+          let
+            pkgs = import nixpkgs { inherit system; };
+            topiaryLib = topiary.lib.${system};
+            topiary-openscad = topiaryLib.wrapWithConfig {
+              package = pkgs.topiary;
+              config = topiaryLib.prefetchLanguages {
+                languages.openscad = topiaryLib.defaultConfig.languages.openscad;
+              };
+            };
+          in
+          pre-commit-hooks.lib.${system}.run {
+            src = ./.;
+            hooks = {
+              end-of-file-fixer.enable = true;
+              trim-trailing-whitespace.enable = true;
+              nixfmt.enable = true;
+              #flake-checker.enable = true;
+              topiary-openscad = {
+                enable = true;
+                name = "openscad format";
+                entry = "${topiary-openscad}/bin/topiary format";
+                language = "system";
+                files = "\\.scad$";
+              };
+            };
           };
-        };
       });
 
       devShells = forAllSystems (
