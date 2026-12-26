@@ -11,6 +11,10 @@
     url = "github:cachix/pre-commit-hooks.nix";
     inputs.nixpkgs.follows = "nixpkgs";
   };
+  inputs.sops-nix = {
+    url = "github:Mic92/sops-nix";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
 
   outputs =
     {
@@ -21,6 +25,7 @@
       nextbike,
       assistant,
       pre-commit-hooks,
+      sops-nix,
     }:
     let
       supportedSystems = [
@@ -34,6 +39,9 @@
         import nixpkgs {
           inherit system overlays;
         };
+      modules = [
+        sops-nix.nixosModules.default
+      ];
       assistantTag = assistant.rev;
     in
     {
@@ -44,7 +52,7 @@
         specialArgs = {
           inherit assistantTag;
         };
-        modules = [
+        modules = modules ++ [
           ./hosts/pi
           nextbike.nixosModules.default
 
@@ -68,7 +76,7 @@
 
       nixosConfigurations.pilab = nixpkgs.lib.nixosSystem {
         system = "aarch64-linux";
-        modules = [
+        modules = modules ++ [
           ./hosts/pilab
 
           {
@@ -90,7 +98,7 @@
 
       nixosConfigurations.x220 = nixpkgs_stable.lib.nixosSystem {
         system = "x86_64-linux";
-        modules = [
+        modules = modules ++ [
           home-manager.nixosModules.default
           {
             nixpkgs.overlays = overlays;
